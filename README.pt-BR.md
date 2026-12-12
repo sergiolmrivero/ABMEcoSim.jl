@@ -13,27 +13,27 @@
 [![Parquet2.jl](https://img.shields.io/badge/Parquet2.jl-0.2-50ABF1?logo=apacheparquet&logoColor=white)](https://gitlab.com/ExpandingMan/Parquet2.jl)
 [![Tables.jl](https://img.shields.io/badge/Tables.jl-1-9558B2?logo=julia&logoColor=white)](https://github.com/JuliaData/Tables.jl)
 
-O EcoSim.jl executa modelos do [EcoSimpy](../EcoSimpy) em Julia, usando o ECS
+O EcoSim.jl executa modelos do [EcoSimpy](https://github.com/sergiolmrivero/EcoSimpy) em Julia, usando o ECS
 baseado em arquétipos [Ark.jl](https://github.com/ark-ecs/Ark.jl) como motor
 dos agentes. Ele lê os mesmos `config.json`, `models/model.json` e
 `scenarios/*.json` do EcoSimpy e grava as mesmas tabelas dos observadores,
 em Parquet por padrão.
 
-A avaliação de viabilidade, com a correspondência de conceitos, as
-limitações e a comparação com o Python no modelo K+S, está em
-[docs/avaliacao.md](docs/avaliacao.md).
-
 ## Instalação
 
 ```julia
 julia> ]
-pkg> dev /caminho/para/EcoSim.jl
+pkg> add https://github.com/sergiolmrivero/EcoSim_jl
 ```
+
+Quando o EcoSim estiver no registro General, basta `pkg> add EcoSim`. Para
+desenvolvimento, `pkg> dev /caminho/para/EcoSim_jl` usa uma cópia local.
 
 Requer Julia 1.10+. Dependências: Ark 0.5, Distributions, JSON, Parquet2, PrecompileTools, Tables.
 
 Um modelo usa o EcoSim como biblioteca: adicione-o ao ambiente do modelo
-(`[sources] EcoSim = {path = "../../EcoSim_jl"}` no seu `Project.toml`) e
+(`pkg> add EcoSim`, ou `[sources] EcoSim = {url = "https://github.com/sergiolmrivero/EcoSim_jl"}` ou
+`{path = "../../EcoSim_jl"}` no seu `Project.toml`) e
 `using EcoSim`. Na pré-compilação do pacote é executada uma pequena simulação
 ([src/precompile.jl](src/precompile.jl)), de modo que o código da biblioteca
 é compilado uma vez e guardado em cache; a primeira simulação de um modelo
@@ -102,5 +102,10 @@ julia --project=. -t 2 -e 'using Pkg; Pkg.test()'
 
 ## Exemplo: K+S
 
-[examples/K_S](examples/K_S) é o porte do modelo *Schumpeter meeting Keynes*
-do repositório `models/K_S` do EcoSimpy, com os arquivos JSON sem alteração.
+[K_S](https://github.com/sergiolmrivero/K_S) é o porte do modelo *Schumpeter meeting
+Keynes* do [ecosimpy-K_S](https://github.com/sergiolmrivero/ecosimpy-K_S),
+a implementação em EcoSimpy, com os arquivos JSON sem alteração.
+
+## Licença
+
+GPL-3.0, como o EcoSimpy. Veja [LICENSE](LICENSE).

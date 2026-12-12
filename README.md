@@ -13,27 +13,27 @@
 [![Parquet2.jl](https://img.shields.io/badge/Parquet2.jl-0.2-50ABF1?logo=apacheparquet&logoColor=white)](https://gitlab.com/ExpandingMan/Parquet2.jl)
 [![Tables.jl](https://img.shields.io/badge/Tables.jl-1-9558B2?logo=julia&logoColor=white)](https://github.com/JuliaData/Tables.jl)
 
-EcoSim.jl runs [EcoSimpy](../EcoSimpy) models in Julia, using the
+EcoSim.jl runs [EcoSimpy](https://github.com/sergiolmrivero/EcoSimpy) models in Julia, using the
 archetype-based ECS [Ark.jl](https://github.com/ark-ecs/Ark.jl) as the agent
 engine. It reads the same `config.json`, `models/model.json` and
 `scenarios/*.json` files as EcoSimpy and writes the same observer tables, in
 Parquet by default.
 
-The feasibility study, with the concept mapping, the limitations and the
-comparison with Python on the K+S model, is in
-[docs/avaliacao.md](docs/avaliacao.md) (Portuguese).
-
 ## Install
 
 ```julia
 julia> ]
-pkg> dev /path/to/EcoSim.jl
+pkg> add https://github.com/sergiolmrivero/EcoSim_jl
 ```
+
+Once EcoSim is in the General registry, `pkg> add EcoSim` is enough. For
+development, `pkg> dev /path/to/EcoSim_jl` uses a local copy.
 
 Requires Julia 1.10+. Dependencies: Ark 0.5, Distributions, JSON, Parquet2, PrecompileTools, Tables.
 
 A model uses EcoSim as a library: add it to the model's environment
-(`[sources] EcoSim = {path = "../../EcoSim_jl"}` in its `Project.toml`) and
+(`pkg> add EcoSim`, or `[sources] EcoSim = {url = "https://github.com/sergiolmrivero/EcoSim_jl"}` or
+`{path = "../../EcoSim_jl"}` in its `Project.toml`) and
 `using EcoSim`. When the package is precompiled, a small simulation is run
 ([src/precompile.jl](src/precompile.jl)) so that the library code is compiled
 once and cached; the first simulation of a model then starts without
@@ -102,5 +102,10 @@ julia --project=. -t 2 -e 'using Pkg; Pkg.test()'
 
 ## Example: K+S
 
-[examples/K_S](examples/K_S) is a port of the *Schumpeter meeting Keynes*
-model of the EcoSimpy `models/K_S` repository, using its JSON files unchanged.
+[K_S](https://github.com/sergiolmrivero/K_S) is a port of the *Schumpeter meeting
+Keynes* model of [ecosimpy-K_S](https://github.com/sergiolmrivero/ecosimpy-K_S),
+the EcoSimpy implementation, using its JSON files unchanged.
+
+## License
+
+GPL-3.0, like EcoSimpy. See [LICENSE](LICENSE).

@@ -4,6 +4,7 @@ runs/
 results/
 scenarios/_override_*
 
-# Environment-specific
+# Environment-specific (a package does not commit its Manifest)
 Manifest.toml
-!/Manifest.toml
+Manifest-v*.toml
+/docs/build/

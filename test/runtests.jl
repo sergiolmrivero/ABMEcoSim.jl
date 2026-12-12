@@ -1,3 +1,4 @@
+using Aqua
 using EcoSim
 using JSON
 using Random
@@ -71,6 +72,10 @@ runs_files(dir) = sort(filter(f -> endswith(f, ".parquet"), readdir(joinpath(dir
 #################################
 
 @testset "EcoSim.jl" begin
+
+@testset "package quality (Aqua)" begin
+    Aqua.test_all(EcoSim)
+end
 
 @testset "file formats" begin
     old = Dict("simulation_name" => "s", "agents_classes" => ["A"],
