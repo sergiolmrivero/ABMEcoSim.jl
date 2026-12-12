@@ -1,0 +1,99 @@
+# EcoSim.jl
+
+**English** | [Português](README.pt-BR.md)
+
+[![EcoSim.jl](https://img.shields.io/badge/EcoSim.jl-0.1.0-9558B2?logo=julia&logoColor=white)](Project.toml)
+![Julia](https://img.shields.io/badge/julia-%3E%3D1.10-9558B2?logo=julia&logoColor=white)
+![Status](https://img.shields.io/badge/status-alpha-orange)
+
+**Libraries:**
+[![Ark.jl](https://img.shields.io/badge/Ark.jl-0.5-4063D8?logo=julia&logoColor=white)](https://github.com/ark-ecs/Ark.jl)
+[![Distributions.jl](https://img.shields.io/badge/Distributions.jl-0.25-389826?logo=julia&logoColor=white)](https://github.com/JuliaStats/Distributions.jl)
+[![JSON.jl](https://img.shields.io/badge/JSON.jl-1-CB3C33?logo=julia&logoColor=white)](https://github.com/JuliaIO/JSON.jl)
+[![Parquet2.jl](https://img.shields.io/badge/Parquet2.jl-0.2-50ABF1?logo=apacheparquet&logoColor=white)](https://gitlab.com/ExpandingMan/Parquet2.jl)
+[![Tables.jl](https://img.shields.io/badge/Tables.jl-1-9558B2?logo=julia&logoColor=white)](https://github.com/JuliaData/Tables.jl)
+
+EcoSim.jl runs [EcoSimpy](../EcoSimpy) models in Julia, using the
+archetype-based ECS [Ark.jl](https://github.com/ark-ecs/Ark.jl) as the agent
+engine. It reads the same `config.json`, `models/model.json` and
+`scenarios/*.json` files as EcoSimpy and writes the same observer tables, in
+Parquet by default.
+
+The feasibility study, with the concept mapping, the limitations and the
+comparison with Python on the K+S model, is in
+[docs/avaliacao.md](docs/avaliacao.md) (Portuguese).
+
+## Install
+
+```julia
+julia> ]
+pkg> dev /path/to/EcoSim.jl
+```
+
+Requires Julia 1.10+. Dependencies: Ark 0.5, Distributions, JSON, Parquet2, Tables.
+
+## A model in a few lines
+
+Agent types are tag components plus state components; behaviour lives in
+systems that loop over queries; spaces are plain Julia objects.
+
+```julia
+using EcoSim
+
+struct Household end                       # agent type (tag)
+struct Wages                               # state; field names = JSON var names
+    reservation_wage::Float64
+    wage::Float64
+end
+
+mutable struct CGMarket <: AbstractSpace   # space_type "CGMarket" in model.json
+    n_agents::Float64
+    CGMarket() = new(0.0)
+end
+EcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
+
+struct UpdateWages <: AbstractSystem end
+function EcoSim.update!(::UpdateWages, sim)
+    for (es, w) in Query(sim.world, (Wages,); with=(Household,))
+        for i in eachindex(es)
+            w.reservation_wage[i] *= 1 - 0.01 * rand(sim.rng)
+        end
+    end
+end
+
+spec = ModelSpec()
+agent_type!(spec, Household, Wages(0.0, 0.0))
+space_type!(spec, CGMarket)
+system!(spec, UpdateWages())
+
+make_config_json("path/to/app")             # like EcoSimpy's make_config_json
+sim = Simulation("path/to/app", spec; seed=1)
+execute_simulation!(sim)                     # writes runs/*.parquet
+
+t = read_observations(first(filter(endswith(".parquet"), readdir("path/to/app/runs"; join=true))))
+```
+
+Main pieces of the API:
+
+| Function | Purpose |
+|---|---|
+| `agent_type!`, `space_type!`, `system!`, `params_type!` | Declare the model |
+| `bind!` | Map a JSON variable to a component field or a getter |
+| `on_run_start!`, `on_run_end!`, `on_scenario_start!` | Hooks |
+| `param`, `space`, `members`, `agents_of`, `agent_rng` | Access during the run |
+| `defer!`, `create_agent!`, `kill_agent!` | Structural changes (applied after queries) |
+| `schedule_at!`, `schedule_in!`, `every!`, `cancel!` | `EventSchedule` (an action and/or an Ark `Event` at a time) |
+| `on_event!`, `sim_event_type!`, `observe!(sim.world, event)` | Ark observers of the simulation events (`OnRunStart`, `OnStep`, `OnTick`, `OnSpacesTick`, `OnSample`, `OnRunEnd`, `OnSimEvent`, custom) |
+| `run_simulation!(sim; parallel_runs=n)` | Parallel runs on threads (`julia -t n`) |
+| `Simulation(...; output=:csv)` | CSV output instead of Parquet |
+
+## Tests
+
+```sh
+julia --project=. -t 2 -e 'using Pkg; Pkg.test()'
+```
+
+## Example: K+S
+
+[examples/K_S](examples/K_S) is a port of the *Schumpeter meeting Keynes*
+model of the EcoSimpy `models/K_S` repository, using its JSON files unchanged.
