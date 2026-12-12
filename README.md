@@ -1,7 +1,5 @@
 # EcoSim.jl
 
-**English** | [Português](README.pt-BR.md)
-
 [![EcoSim.jl](https://img.shields.io/badge/EcoSim.jl-0.1.0-9558B2?logo=julia&logoColor=white)](Project.toml)
 ![Julia](https://img.shields.io/badge/julia-%3E%3D1.10-9558B2?logo=julia&logoColor=white)
 ![Status](https://img.shields.io/badge/status-alpha-orange)
@@ -23,17 +21,17 @@ Parquet by default.
 
 ```julia
 julia> ]
-pkg> add https://github.com/sergiolmrivero/EcoSim_jl
+pkg> add https://github.com/sergiolmrivero/EcoSim.jl
 ```
 
 Once EcoSim is in the General registry, `pkg> add EcoSim` is enough. For
-development, `pkg> dev /path/to/EcoSim_jl` uses a local copy.
+development, `pkg> dev /path/to/EcoSim.jl` uses a local copy.
 
 Requires Julia 1.10+. Dependencies: Ark 0.5, Distributions, JSON, Parquet2, PrecompileTools, Tables.
 
 A model uses EcoSim as a library: add it to the model's environment
-(`pkg> add EcoSim`, or `[sources] EcoSim = {url = "https://github.com/sergiolmrivero/EcoSim_jl"}` or
-`{path = "../../EcoSim_jl"}` in its `Project.toml`) and
+(`pkg> add EcoSim`, or `[sources] EcoSim = {url = "https://github.com/sergiolmrivero/EcoSim.jl"}` or
+`{path = "../../EcoSim.jl"}` in its `Project.toml`) and
 `using EcoSim`. When the package is precompiled, a small simulation is run
 ([src/precompile.jl](src/precompile.jl)) so that the library code is compiled
 once and cached; the first simulation of a model then starts without

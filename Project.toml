@@ -2,6 +2,7 @@ name = "EcoSim"
 uuid = "5f7c2a1e-3b8d-4c6e-9a1f-2d4e6b8c0a13"
 version = "0.1.0"
 authors = ["gECo-lab"]
+license = "GPL-3.0"
 
 [deps]
 Ark = "56664e29-41e4-4ea5-ab0e-825499acc647"
