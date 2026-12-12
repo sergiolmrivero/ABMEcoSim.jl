@@ -30,7 +30,14 @@ julia> ]
 pkg> dev /caminho/para/EcoSim.jl
 ```
 
-Requer Julia 1.10+. Dependências: Ark 0.5, Distributions, JSON, Parquet2, Tables.
+Requer Julia 1.10+. Dependências: Ark 0.5, Distributions, JSON, Parquet2, PrecompileTools, Tables.
+
+Um modelo usa o EcoSim como biblioteca: adicione-o ao ambiente do modelo
+(`[sources] EcoSim = {path = "../../EcoSim_jl"}` no seu `Project.toml`) e
+`using EcoSim`. Na pré-compilação do pacote é executada uma pequena simulação
+([src/precompile.jl](src/precompile.jl)), de modo que o código da biblioteca
+é compilado uma vez e guardado em cache; a primeira simulação de um modelo
+então começa sem recompilar o EcoSim.
 
 ## Um modelo em poucas linhas
 

@@ -60,4 +60,6 @@ export EntityVar, generate_value, draw, parse_dist_expression, DISTRIBUTIONS
 export setfields, setfield, component, modify!, derived_seed
 export sample_without_replacement, weighted_index
 
+include("precompile.jl")
+
 end # module
