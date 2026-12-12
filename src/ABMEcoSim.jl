@@ -1,5 +1,5 @@
 """
-    EcoSim
+    ABMEcoSim
 
 Agent-based simulation with the API of EcoSimpy (application files
 `config.json`, `model.json`, `scenarios.json`; scenarios, runs, spaces,
@@ -8,7 +8,7 @@ System [Ark.jl](https://github.com/ark-ecs/Ark.jl): agents are Ark entities,
 their state is in components, the agent types are tag components and the
 behavior is written as systems over queries.
 """
-module EcoSim
+module ABMEcoSim
 
 using Ark
 using Dates

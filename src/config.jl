@@ -46,7 +46,7 @@ function make_config_json(target_dir::AbstractString=pwd())
         mkpath(joinpath(app, folder))
     end
     config = _odict(
-        "Description" => "Configuration file for EcoSim.jl simulation",
+        "Description" => "Configuration file for ABMEcoSim.jl simulation",
         "License" => "GPL-3.0",
         "paths" => _odict("app" => app * sep, "runs" => dir("runs"),
                           "results" => dir("results"), "analisys" => dir("analisys"),

@@ -292,7 +292,7 @@ end
 """
     read_observations(file) -> NamedTuple of columns
 
-Reads a Parquet observation file of EcoSim (with Parquet2.jl).
+Reads a Parquet observation file of ABMEcoSim (with Parquet2.jl).
 
 The file is read into memory instead of being memory-mapped, so it is not kept
 open: on Windows a mapped file cannot be deleted or overwritten, which would make

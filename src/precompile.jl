@@ -2,14 +2,14 @@
 # run while the package is precompiled, so that the code of the library
 # (reading the JSON files, building the Ark world, schedules, observers and
 # the Parquet/CSV writers) is compiled once and stored in the package image.
-# Models that do `using EcoSim` then start without recompiling it.
+# Models that do `using ABMEcoSim` then start without recompiling it.
 #
 # The model types live in a submodule so that they are not part of the API.
 
 module _Workload
 
-using ..EcoSim
-using ..EcoSim: Query
+using ..ABMEcoSim
+using ..ABMEcoSim: Query
 using PrecompileTools: @setup_workload, @compile_workload
 
 struct Household end
@@ -23,14 +23,14 @@ mutable struct CGMarket <: AbstractSpace
     CGMarket() = new("random", 0.0)
 end
 struct UpdateWages <: AbstractSystem end
-function EcoSim.update!(::UpdateWages, sim)
+function ABMEcoSim.update!(::UpdateWages, sim)
     for (es, w) in Query(sim.world, (Wages,); with=(Household,))
         @inbounds for i in eachindex(es)
             w.reservation_wage[i] = max(w.reservation_wage[i] * (1 - 0.01 * rand(sim.rng)), 1.0)
         end
     end
 end
-EcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
+ABMEcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
 
 const MODEL_JSON = """
 {"simulation_name": "workload", "model_name": "workload",

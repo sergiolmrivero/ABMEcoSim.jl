@@ -1,6 +1,6 @@
-# EcoSim.jl
+# ABMEcoSim.jl
 
-[![EcoSim.jl](https://img.shields.io/badge/EcoSim.jl-0.1.0-9558B2?logo=julia&logoColor=white)](Project.toml)
+[![ABMEcoSim.jl](https://img.shields.io/badge/ABMEcoSim.jl-0.1.0-9558B2?logo=julia&logoColor=white)](Project.toml)
 ![Julia](https://img.shields.io/badge/julia-%3E%3D1.10-9558B2?logo=julia&logoColor=white)
 ![Status](https://img.shields.io/badge/status-alpha-orange)
 
@@ -11,7 +11,7 @@
 [![Parquet2.jl](https://img.shields.io/badge/Parquet2.jl-0.2-50ABF1?logo=apacheparquet&logoColor=white)](https://gitlab.com/ExpandingMan/Parquet2.jl)
 [![Tables.jl](https://img.shields.io/badge/Tables.jl-1-9558B2?logo=julia&logoColor=white)](https://github.com/JuliaData/Tables.jl)
 
-EcoSim.jl runs [EcoSimpy](https://github.com/sergiolmrivero/EcoSimpy) models in Julia, using the
+ABMEcoSim.jl runs [EcoSimpy](https://github.com/sergiolmrivero/EcoSimpy) models in Julia, using the
 archetype-based ECS [Ark.jl](https://github.com/ark-ecs/Ark.jl) as the agent
 engine. It reads the same `config.json`, `models/model.json` and
 `scenarios/*.json` files as EcoSimpy and writes the same observer tables, in
@@ -21,21 +21,21 @@ Parquet by default.
 
 ```julia
 julia> ]
-pkg> add https://github.com/sergiolmrivero/EcoSim.jl
+pkg> add https://github.com/sergiolmrivero/ABMEcoSim.jl
 ```
 
-Once EcoSim is in the General registry, `pkg> add EcoSim` is enough. For
-development, `pkg> dev /path/to/EcoSim.jl` uses a local copy.
+Once ABMEcoSim is in the General registry, `pkg> add ABMEcoSim` is enough. For
+development, `pkg> dev /path/to/ABMEcoSim.jl` uses a local copy.
 
 Requires Julia 1.10+. Dependencies: Ark 0.5, Distributions, JSON, Parquet2, PrecompileTools, Tables.
 
-A model uses EcoSim as a library: add it to the model's environment
-(`pkg> add EcoSim`, or `[sources] EcoSim = {url = "https://github.com/sergiolmrivero/EcoSim.jl"}` or
-`{path = "../../EcoSim.jl"}` in its `Project.toml`) and
-`using EcoSim`. When the package is precompiled, a small simulation is run
+A model uses ABMEcoSim as a library: add it to the model's environment
+(`pkg> add ABMEcoSim`, or `[sources] ABMEcoSim = {url = "https://github.com/sergiolmrivero/ABMEcoSim.jl"}` or
+`{path = "../../ABMEcoSim.jl"}` in its `Project.toml`) and
+`using ABMEcoSim`. When the package is precompiled, a small simulation is run
 ([src/precompile.jl](src/precompile.jl)) so that the library code is compiled
 once and cached; the first simulation of a model then starts without
-recompiling EcoSim.
+recompiling ABMEcoSim.
 
 ## A model in a few lines
 
@@ -43,7 +43,7 @@ Agent types are tag components plus state components; behaviour lives in
 systems that loop over queries; spaces are plain Julia objects.
 
 ```julia
-using EcoSim
+using ABMEcoSim
 
 struct Household end                       # agent type (tag)
 struct Wages                               # state; field names = JSON var names
@@ -55,10 +55,10 @@ mutable struct CGMarket <: AbstractSpace   # space_type "CGMarket" in model.json
     n_agents::Float64
     CGMarket() = new(0.0)
 end
-EcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
+ABMEcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
 
 struct UpdateWages <: AbstractSystem end
-function EcoSim.update!(::UpdateWages, sim)
+function ABMEcoSim.update!(::UpdateWages, sim)
     for (es, w) in Query(sim.world, (Wages,); with=(Household,))
         for i in eachindex(es)
             w.reservation_wage[i] *= 1 - 0.01 * rand(sim.rng)

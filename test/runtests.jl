@@ -1,5 +1,5 @@
 using Aqua
-using EcoSim
+using ABMEcoSim
 using JSON
 using Random
 using Test
@@ -21,14 +21,14 @@ mutable struct CGMarket <: AbstractSpace
     CGMarket() = new("random", 0.0)
 end
 struct UpdateWages <: AbstractSystem end
-function EcoSim.update!(::UpdateWages, sim)
+function ABMEcoSim.update!(::UpdateWages, sim)
     for (es, w) in Query(sim.world, (Wages,); with=(Household,))
         @inbounds for i in eachindex(es)
             w.reservation_wage[i] = max(w.reservation_wage[i] * (1 - 0.01 * rand(sim.rng)), 1.0)
         end
     end
 end
-EcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
+ABMEcoSim.update!(m::CGMarket, sim) = (m.n_agents = length(members(sim, "CG_Market")); nothing)
 
 function simple_spec()
     spec = ModelSpec()
@@ -71,10 +71,10 @@ runs_files(dir) = sort(filter(f -> endswith(f, ".parquet"), readdir(joinpath(dir
 ### Tests
 #################################
 
-@testset "EcoSim.jl" begin
+@testset "ABMEcoSim.jl" begin
 
 @testset "package quality (Aqua)" begin
-    Aqua.test_all(EcoSim)
+    Aqua.test_all(ABMEcoSim)
 end
 
 @testset "file formats" begin
@@ -201,7 +201,7 @@ end
     agent_type!(spec, Source, Count(0))
     agent_type!(spec, Customer, Count(0))
     space_type!(spec, Queue)
-    EcoSim.start_run!(q::Queue, sim) = (q.arrivals = 0.0; empty!(q.log); nothing)
+    ABMEcoSim.start_run!(q::Queue, sim) = (q.arrivals = 0.0; empty!(q.log); nothing)
     on_run_start!(spec) do sim
         q = space(sim, "Q", Queue)
         src = only(agents_of(sim, Source))
@@ -288,7 +288,7 @@ struct Walker end
 struct Pos
     x::Float64
 end
-EcoSim.agent_step!(::Walker, sim, e) = modify!(p -> Pos(p.x + 1), sim.world, e, Pos)
+ABMEcoSim.agent_step!(::Walker, sim, e) = modify!(p -> Pos(p.x + 1), sim.world, e, Pos)
 
 @testset "AgentSteps, roles and bindings" begin
     model = Dict("simulation_name" => "walk",
