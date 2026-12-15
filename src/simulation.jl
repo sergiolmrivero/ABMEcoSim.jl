@@ -555,6 +555,15 @@ end
 
 runs_are_independent(scn::Scenario) = scn.reset_each_run || scn.no_of_runs == 1
 
+"""
+    execute_scenario!(sim, scenario; parallel_runs=1)
+
+Executes the `no_of_runs` runs of a scenario: [`pre_scenario!`](@ref), then
+[`execute_run!`](@ref) for each run, writing the observations after each.
+With `parallel_runs > 1`, independent runs (`reset_each_run`, or a single
+run) are executed on threads; runs that depend on each other are executed
+serially.
+"""
 function execute_scenario!(sim::Simulation, scn::Scenario; parallel_runs::Int=1)
     pre_scenario!(sim, scn)
     if parallel_runs > 1 && scn.no_of_runs > 1
