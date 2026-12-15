@@ -1,0 +1,4 @@
+# The precompilation workload runs while the package is precompiled, not
+# during the tests, so it would always show as uncovered.
+ignore:
+  - "src/precompile.jl"

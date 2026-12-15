@@ -1,6 +1,10 @@
 # ABMEcoSim.jl
 
-[![ABMEcoSim.jl](https://img.shields.io/badge/ABMEcoSim.jl-0.1.0-9558B2?logo=julia&logoColor=white)](Project.toml)
+[![CI](https://github.com/sergiolmrivero/ABMEcoSim.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/sergiolmrivero/ABMEcoSim.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/sergiolmrivero/ABMEcoSim.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/sergiolmrivero/ABMEcoSim.jl)
+[![Docs: stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://sergiolmrivero.github.io/ABMEcoSim.jl/stable/)
+[![Docs: dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://sergiolmrivero.github.io/ABMEcoSim.jl/dev/)
+[![Aqua QA](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 ![Julia](https://img.shields.io/badge/julia-%3E%3D1.10-9558B2?logo=julia&logoColor=white)
 ![Status](https://img.shields.io/badge/status-alpha-orange)
 
