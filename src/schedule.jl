@@ -13,6 +13,14 @@
 #                   priority 0, OnSpacesTick at 100) and sampling (OnSample at
 #                   each step, after every other event of that time).
 
+"""
+    AbstractSchedule
+
+Supertype of the schedules, which advance the time of a run:
+[`SystemSchedule`](@ref) (fixed steps) and [`EventSchedule`](@ref) (discrete
+events). The schedule is chosen by `schedule_type` in `model.json` and is
+`sim.schedule` during the simulation.
+"""
 abstract type AbstractSchedule end
 
 """

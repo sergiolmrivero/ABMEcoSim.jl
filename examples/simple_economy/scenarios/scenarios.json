@@ -1,0 +1,60 @@
+{
+  "scenarios": [
+    {
+      "scenario_name": "low_offer",
+      "scenario_parameters": [
+        {"parameter_name": "no_of_runs", "parameter_value": 2},
+        {"parameter_name": "no_of_steps", "parameter_value": 20},
+        {"parameter_name": "reset_each_run", "parameter_value": true},
+        {"parameter_name": "reset_spaces_each_run", "parameter_value": true}
+      ],
+      "scenario_variables": [
+        {"var_name": "adjustment", "var_type": "sharp", "var_value": 0.05}
+      ],
+      "spaces_init": {
+        "CG_Market": [
+          {"var_name": "offered_wage", "var_type": "sharp", "var_value": 8.0, "observed": true},
+          {"var_name": "n_members", "var_type": "sharp", "var_value": 0, "observed": true},
+          {"var_name": "n_employed", "var_type": "sharp", "var_value": 0, "observed": true},
+          {"var_name": "mean_reservation_wage", "var_type": "sharp", "var_value": 0.0, "observed": true}
+        ]
+      },
+      "agents_init": {
+        "Household": [
+          {"var_name": "reservation_wage", "var_type": "stochastic",
+           "var_dist": {"distribution": "uniform", "parameters": {"low": 5, "high": 15}},
+           "observed": true},
+          {"var_name": "wage", "var_type": "sharp", "var_value": 0.0, "observed": true}
+        ]
+      }
+    },
+    {
+      "scenario_name": "high_offer",
+      "scenario_parameters": [
+        {"parameter_name": "no_of_runs", "parameter_value": 2},
+        {"parameter_name": "no_of_steps", "parameter_value": 20},
+        {"parameter_name": "reset_each_run", "parameter_value": true},
+        {"parameter_name": "reset_spaces_each_run", "parameter_value": true}
+      ],
+      "scenario_variables": [
+        {"var_name": "adjustment", "var_type": "sharp", "var_value": 0.05}
+      ],
+      "spaces_init": {
+        "CG_Market": [
+          {"var_name": "offered_wage", "var_type": "sharp", "var_value": 11.0, "observed": true},
+          {"var_name": "n_members", "var_type": "sharp", "var_value": 0, "observed": true},
+          {"var_name": "n_employed", "var_type": "sharp", "var_value": 0, "observed": true},
+          {"var_name": "mean_reservation_wage", "var_type": "sharp", "var_value": 0.0, "observed": true}
+        ]
+      },
+      "agents_init": {
+        "Household": [
+          {"var_name": "reservation_wage", "var_type": "stochastic",
+           "var_dist": {"distribution": "uniform", "parameters": {"low": 5, "high": 15}},
+           "observed": true},
+          {"var_name": "wage", "var_type": "sharp", "var_value": 0.0, "observed": true}
+        ]
+      }
+    }
+  ]
+}

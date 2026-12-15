@@ -1,0 +1,27 @@
+{
+  "simulation_name": "simple_economy",
+  "model_name": "simple_economy",
+  "simulation_parameters": [],
+  "schedule": [
+    {
+      "schedule_type": "SystemSchedule",
+      "schedule_name": "main"
+    }
+  ],
+  "spaces": [
+    {
+      "space_type": "CGMarket",
+      "space_name": "CG_Market",
+      "has_observer": true
+    }
+  ],
+  "agents": [
+    {
+      "agent_type": "Household",
+      "agent_prefix": "HH",
+      "agent_spaces": ["CG_Market"],
+      "no_of_agents": 10,
+      "has_observer": true
+    }
+  ]
+}

@@ -8,3 +8,8 @@ scenarios/_override_*
 Manifest.toml
 Manifest-v*.toml
 /docs/build/
+
+# Generated when an example is run in place
+examples/**/config.json
+examples/**/runs/
+examples/**/results/

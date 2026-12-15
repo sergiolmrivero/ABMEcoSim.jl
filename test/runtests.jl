@@ -320,4 +320,52 @@ ABMEcoSim.agent_step!(::Walker, sim, e) = modify!(p -> Pos(p.x + 1), sim.world, 
     @test all(t.agent_role .== "runner")
 end
 
+# the example of the README: run.jl is executed in a module of its own (its
+# types have the same names as those of the test models above)
+@testset "examples/simple_economy" begin
+    example = joinpath(pkgdir(ABMEcoSim), "examples", "simple_economy")
+    m = redirect_stdout(devnull) do
+        @eval module SimpleEconomyExample
+            include($(joinpath(example, "run.jl")))
+        end
+    end
+    @test no_of_agents(m.sim) == 10
+    @test [s.name for s in m.sim.scenarios] == ["low_offer", "high_offer"]
+    files = readdir(joinpath(m.app, "runs"))
+    @test length(files) == 2
+    @test any(f -> startswith(f, "simple_economy_Household_obs1_") && endswith(f, ".parquet"), files)
+    @test any(f -> startswith(f, "simple_economy_CG_Market_obs1_") && endswith(f, ".parquet"), files)
+
+    hh = m.households
+    @test collect(keys(hh)) == [:simulation, :observer, :scenario, :run, :step, :time,
+                                :agent_name, :agent_role, :reservation_wage, :wage]
+    @test length(hh.run) == 10 * 20 * 2 * 2          # agents × steps × runs × scenarios
+    @test all(0 .< hh.reservation_wage .< 15)
+    @test all(w -> w in (0.0, 8.0, 11.0), hh.wage)
+
+    mk = m.market
+    @test collect(keys(mk)) == [:simulation, :observer, :scenario, :run, :step, :time, :space_name,
+                                :offered_wage, :n_members, :n_employed, :mean_reservation_wage]
+    @test length(mk.run) == 20 * 2 * 2
+    @test all(mk.n_members .== 10)
+    @test Set(mk.offered_wage) == Set([8.0, 11.0])
+    # the model does something: employment grows during a run
+    first_step = mk.n_employed[mk.step .== 0]
+    last_step = mk.n_employed[mk.step .== 19]
+    @test all(last_step .>= first_step) && sum(last_step) > sum(first_step)
+
+    # the README shows the files of the example verbatim
+    text(path) = replace(read(path, String), "\r\n" => "\n")    # Windows checkouts
+    readme = text(joinpath(pkgdir(ABMEcoSim), "README.md"))
+    for f in ("models/model.json", "scenarios/scenarios.json", "model.jl")
+        @test occursin(strip(text(joinpath(example, f))), readme)
+    end
+end
+
+@testset "docstrings of the exported names" begin
+    ark = names(ABMEcoSim.Ark)                  # re-exported; documented by Ark.jl
+    own = filter(n -> n != :ABMEcoSim && !(n in ark), names(ABMEcoSim))
+    @test isempty(filter(n -> !Base.Docs.hasdoc(ABMEcoSim, n), own))
+end
+
 end
